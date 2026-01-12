@@ -1,0 +1,61 @@
+<div class="blog-container">
+
+  <div class="blog-header">
+    <h2>
+      Blog Feed – <%= current_user.organization.name.titleize %>
+    </h2>
+
+    <div>
+      <% if current_user.has_permission?("blog.create") %>
+        <%= link_to "New Blog", new_blog_path %> |
+      <% end %>
+      <%= link_to "Logout", logout_path, method: :delete %>
+    </div>
+  </div>
+
+  <p>
+    Logged in as <strong><%= current_user.name %></strong>
+  </p>
+
+  <hr>
+
+  <% @blogs.each do |blog| %>
+    <div class="blog-card <%= 'pinned' if blog.pinned? %>">
+
+      <h3 class="blog-title">
+        <% if blog.pinned? %>
+          📌
+        <% end %>
+        <%= blog.title %>
+      </h3>
+
+      <div class="blog-meta">
+        Posted by <strong><%= blog.user.name %></strong>
+      </div>
+
+      <p>
+        <%= blog.content %>
+      </p>
+
+      <div class="blog-actions">
+        <% if current_user.has_permission?("blog.pin_org") %>
+          <% if blog.pinned? %>
+            <%= button_to "Unpin", unpin_blog_path(blog), method: :patch %>
+          <% else %>
+            <%= button_to "Pin", pin_blog_path(blog), method: :patch %>
+          <% end %>
+        <% end %>
+
+        <% if current_user.has_permission?("blog.edit") && blog.editable? %>
+          <%= button_to "Edit", edit_blog_path(blog), method: :get %>
+        <% end %>
+
+        <% if current_user.has_permission?("blog.delete") && blog.editable? %>
+          <%= button_to "Delete", blog_path(blog), method: :delete %>
+        <% end %>
+      </div>
+
+    </div>
+  <% end %>
+
+</div>

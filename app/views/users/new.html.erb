@@ -1,0 +1,37 @@
+<h1>Sign Up</h1>
+
+<%= form_with model: @user do |f| %>
+  <div>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.label :password %><br>
+    <%= f.password_field :password %>
+  </div>
+
+  <br>
+
+  <div>
+    <label>Organization</label><br>
+    <input type="text" name="user[organization]">
+  </div>
+
+  <br>
+
+  <%= f.submit "Sign Up" %>
+<% end %>
+
+<br>
+
+<%= link_to "Already have an account? Login", login_path %>

@@ -1,0 +1,15 @@
+=> 
+[[32m#<Permission:0x000057184a84fc10[0m
+  id: [34m[1m4[0m,
+  key: [31m[1m"[0m[31mblog.edit[0m[31m[1m"[0m,
+  created_at:
+   Mon, 12 Jan 2026 10:15:41.239258000 UTC +00:00,
+  updated_at:
+   Mon, 12 Jan 2026 10:15:41.239258000 UTC +00:00[32m>[0m,
+ [32m#<Permission:0x000079595830c908[0m
+  id: [34m[1m5[0m,
+  key: [31m[1m"[0m[31mblog.pin_org[0m[31m[1m"[0m,
+  created_at:
+   Mon, 12 Jan 2026 10:15:55.619594000 UTC +00:00,
+  updated_at:
+   Mon, 12 Jan 2026 10:15:55.619594000 UTC +00:00[32m>[0m]
